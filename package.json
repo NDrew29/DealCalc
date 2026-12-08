@@ -1,0 +1,13 @@
+{
+  "name": "auto-use-lua-deal-desk",
+  "private": true,
+  "version": "2.1.0",
+  "description": "Lua-powered vehicle finance calculator",
+  "scripts": {
+    "test": "node tests/verify.cjs",
+    "build": "node scripts/vendor.cjs && node scripts/pages.cjs"
+  },
+  "dependencies": {
+    "fengari-web": "0.1.4"
+  }
+}
