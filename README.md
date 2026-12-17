@@ -47,6 +47,8 @@ Sources reviewed November 4, 2026:
 
 The comparison grid places monthly, bi-weekly and weekly payments in rows, with lease and loan columns. Selecting any available payment synchronizes the scenario selector, detailed breakdown, totals and exports. The selected scenario shows its full scheduled total and final adjusted payment beneath the grid.
 
+Behind the payment includes both lease and loan schedule previews together. They follow the selected frequency, while keeping each deal's own term and first-payment timing. Each shows its first three and last two payments, with sales tax for the lease and remaining balance for the loan. An unavailable scenario shows its own error without hiding the valid counterpart. Exports still use the selected scenario. The Pages build preserves the custom-domain CNAME while refreshing website files.
+
 Selling price, MSRP, cash reduction, rebates, trade allowance/payoff, terms and rates stay visible at the top of the input column. Vehicle identifiers/prior obligations, fee allocations, tax/excise settings and lease-end amounts are expandable groups with live summaries. Fee summaries follow the selected lease or loan scenario. Invalid numeric fields in a collapsed group open that group and clear stale results.
 
 The selected scenario is exported as `auto-use.deal.v2`, with engine version, timestamp, original inputs, item allocations, trade components, semantic lease/loan fields, signing uses/sources and the complete dated schedule. CSV contains the selected schedule. Lua owns both calculation and JSON serialization; JavaScript only delivers the download.
@@ -70,3 +72,4 @@ Fengari and dependencies are MIT licensed. Included license files are under `dis
 Adds `lease_biweekly` and `loan_biweekly` scenarios, frequency 26, 14-day due dates, cards, selected-scenario breakdowns and JSON/CSV export. The additive fields retain the v2 schema with engine version 2.1.0. A 72-month term has 156 bi-weekly payments under this convention. Bi-weekly loans solve their own PMT at nominal APR/26; they are not two weekly payments or half a monthly payment. Lease base and excise term amounts use 26 periods/year with final-payment reconciliation. All existing methods and contract-review requirements remain.
 
 Verification for this extension: known bi-weekly PMT fixtures (including annuity-due and zero-interest), 72-month/156-payment counts, year and leap-day transitions, 14-day spacing, unsupported partial counts, and bi-weekly JSON/CSV exports pass. The 120 mixed-deal cases now exercise all six scenarios. Chrome checks verified both bi-weekly scenarios, 156-payment counts, signing reconciliation, scenario-specific validation and reset behavior.
+

@@ -75,6 +75,9 @@ footer{font-size:.8125rem;line-height:1.6;flex-wrap:wrap;color:var(--support)}
 @media(max-width:760px){.fields{gap:16px 14px}.fee-details>summary span{margin-top:5px}.fee-table{min-width:540px}.payment-caption span{font-size:.75rem}}
 @media print{body{font-size:11px}label,.scenario-panel>label,.fee-table tbody th,.allocation-table,.breakdown dl>div,.scenario-panel dl>div,.breakdown dd,.scenario-panel dd{font-size:11px}input:not([type=checkbox]),select{height:30px;padding-top:5px;padding-bottom:5px;font-size:11px}.fee-table input:not([type=checkbox]),.fee-table select{height:30px;font-size:11px}.fee-table,.allocation-table{min-width:0}.section-title p,.field-note,.results .field-note,.assumptions,.method-note p,.fee-table thead th,.allocation-table thead th,.card-bottom>p,.card-bottom>div,.card-bottom strong{font-size:10px}.fee-table td{padding:4px}.fields{gap:12px}.card-bottom>p{min-height:30px}}
 /* Compact comparison and task-focused input groups. */
+.schedule-preview+.schedule-preview{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.schedule-preview h3{font-size:1rem;line-height:1.5;margin:0 0 6px;color:var(--ink)}
+.schedule-preview-meta{font-size:.875rem;line-height:1.6;color:var(--support);margin:0 0 12px;font-variant-numeric:tabular-nums}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .primary-inputs .section-title{margin-bottom:20px}.input-subheading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
 .input-subheading h3{font-size:1rem;font-weight:650;margin:0;color:var(--ink)}.input-subheading>span{font-size:.8125rem;line-height:1.5;color:var(--support)}
@@ -102,3 +105,4 @@ footer{font-size:.8125rem;line-height:1.6;flex-wrap:wrap;color:var(--support)}
 @media(max-width:760px){.payment-comparison{padding-left:8px;padding-right:8px}.payment-comparison thead th:first-child{width:25%}.comparison-choice{padding:13px 9px;min-height:85px}.comparison-amount{font-size:1.375rem}.input-accordion>summary{padding-left:21px}.accordion-body{padding:20px 21px}.input-subheading{flex-wrap:wrap;gap:5px}}
 @media(max-width:390px){.comparison-amount{font-size:1.125rem}.payment-comparison th{font-size:.8125rem}.payment-comparison td{padding:4px}.comparison-choice{padding:12px 8px}.payment-comparison tbody th{padding-left:5px;padding-right:4px}}
 @media print{.payment-comparison{padding:6px 0 12px}.comparison-choice{min-height:60px;padding:8px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.comparison-amount{font-size:20px}.comparison-count,.payment-comparison tbody th small{font-size:10px}.input-accordion>summary{padding:12px}.accordion-body{padding:14px}.input-accordion>summary::after{display:none}.selected-payment-summary{break-inside:avoid}}
+

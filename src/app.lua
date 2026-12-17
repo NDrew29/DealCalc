@@ -42,6 +42,10 @@ local function clear()
     el("export-json").disabled=true; el("export-csv").disabled=true
     el("lease-error").hidden=true; el("loan-error").hidden=true
     el("selected-error").hidden=true
+    for _,kind in ipairs({"lease","loan"}) do
+        el(kind.."-preview-error").hidden=true
+        el(kind.."-preview-table").hidden=true
+    end
     last_data,last_result,last_key=nil,nil,nil
 end
 local function read()
@@ -74,6 +78,30 @@ local function read()
     return d
 end
 local function setmoney(values) for id,v in pairs(values) do text(id,money(v)) end end
+local function render_previews(o,key)
+    local frequency=key:match("_(.+)$")
+    for _,kind in ipairs({"lease","loan"}) do
+        local preview_key=kind.."_"..frequency
+        local s=o.scenarios[preview_key]
+        text(kind.."-preview-title",scenario_labels[preview_key].." schedule")
+        el(kind.."-preview-error").hidden=s~=nil
+        el(kind.."-preview-table").hidden=not s
+        if s then
+            local period=s.frequency==12 and "per month" or s.frequency==26 and "every 2 weeks" or "per week"
+            text(kind.."-preview-meta",s.count.." payments · "..money(s.payment).." "..period)
+            for i,n in ipairs({1,2,3,s.count-1,s.count}) do
+                local row=s.schedule[n]
+                text(kind.."-schedule-number-"..i,row.number)
+                text(kind.."-schedule-date-"..i,row.date)
+                text(kind.."-schedule-payment-"..i,money(row.payment))
+                text(kind.."-schedule-extra-"..i,money(kind=="lease" and row.tax or row.balance))
+            end
+        else
+            text(kind.."-preview-meta","Unavailable for these inputs")
+            text(kind.."-preview-error",o.scenario_errors[preview_key] or o[kind.."_error"] or "Review this deal structure.")
+        end
+    end
+end
 local function render()
     el("excise_override").disabled=not el("include_excise").checked
     el("purchase_fee").disabled=not el("purchase_option").checked
@@ -111,6 +139,7 @@ local function render()
     end
     if o.lease_error then el("lease-error").hidden=false; text("lease-error",o.lease_error) end
     if o.loan_error then el("loan-error").hidden=false; text("loan-error",o.loan_error) end
+    render_previews(o,d.scenario)
     local key=d.scenario; local s=o.scenarios[key]; local is_lease=key:match("^lease")~=nil
     el("lease-ledger").hidden=not is_lease; el("loan-ledger").hidden=is_lease
     if not s then
@@ -154,13 +183,6 @@ local function render()
     for _,f in ipairs(fees.items) do
         text("alloc-"..f.id.."-label",f.label)
         setmoney({["alloc-"..f.id.."-amount"]=f.amount,["alloc-"..f.id.."-financed"]=f.financed,["alloc-"..f.id.."-upfront"]=f.upfront})
-    end
-    text("schedule-extra-label",is_lease and "Sales tax" or "Balance")
-    local indices={1,2,3,s.count-1,s.count}
-    for i,n in ipairs(indices) do
-        local row=s.schedule[n]
-        text("schedule-number-"..i,row.number); text("schedule-date-"..i,row.date)
-        text("schedule-payment-"..i,money(row.payment)); text("schedule-extra-"..i,money(is_lease and row.tax or row.balance))
     end
     local matches=si.difference==0 and s.rounding_difference==0
     for _,v in pairs(o.reconciliation) do if v~=0 then matches=false end end
@@ -218,3 +240,4 @@ el("print"):addEventListener("click",function() window:print() end)
 el("deal-form"):addEventListener("submit",function(_,event) event:preventDefault(); render() end)
 el("runtime-warning").hidden=true; el("print").disabled=false; el("reset").disabled=false
 render()
+
